@@ -2,11 +2,21 @@ import '../lib/env.js'
 import { google } from 'googleapis'
 import { loadRefreshToken } from '../lib/token-store.js'
 
+// Internal-only: uses the site owner's stored Google refresh token to add/verify
+// GSC properties, so it must not be reachable without the shared secret.
+const INTERNAL_SECRET = process.env.INTERNAL_FUNCTION_SECRET
+
 // One-off endpoint: Add a URL-prefix property to Google Search Console
 // POST /api/add-url-property { "url": "https://clientpilot-app.netlify.app/" }
+// Header: x-internal-secret: <INTERNAL_FUNCTION_SECRET>
 export default async (req: Request) => {
   if (req.method !== 'POST') {
     return new Response('Method not allowed', { status: 405 })
+  }
+
+  const secret = req.headers.get('x-internal-secret')
+  if (!INTERNAL_SECRET || secret !== INTERNAL_SECRET) {
+    return new Response('Forbidden', { status: 403 })
   }
 
   try {

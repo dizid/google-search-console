@@ -50,6 +50,7 @@ See `.env.example`. Required:
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — Google OAuth2 credentials
 - `GOOGLE_REDIRECT_URI` — OAuth callback URL (use `/api/auth-callback` path)
 - `GOOGLE_REFRESH_TOKEN` — Optional fallback; normally auto-stored via Netlify Blobs after OAuth
+- `INTERNAL_FUNCTION_SECRET` — Shared secret required by internal-only endpoints (e.g. `/api/add-url-property`) via `x-internal-secret` header
 
 ## Deployment
 
