@@ -55,8 +55,9 @@ See `.env.example`. Required:
 ## Deployment
 
 - **Production URL:** https://googlesearchconsole.netlify.app/
-- **Netlify site:** googlesearchconsole
+- **Netlify site:** googlesearchconsole (site ID `b89316b1-cec1-4af3-87cd-c4e6c565a52a`; PR deploy previews are off, use `netlify deploy --alias` drafts)
 - **GitHub repo:** https://github.com/dizid/google-search-console
+- **GA4:** measurement ID `G-RQ4QLJ67W9`, property 566987684 (GSC Manager), stream 16469409586, account dizid (285785). Tag lives in `index.html` head.
 
 ## Key Concepts
 
